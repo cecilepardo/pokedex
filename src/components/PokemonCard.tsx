@@ -5,12 +5,12 @@
 // interface PokemonCard {
 //   pokemon: Pokemon
 // }
-interface PokemonCard {
-  pokemon: {
-    name: string; 
-    imgSrc?: string;}
+interface Pokemon {
+	name: string;
+	imgSrc?: string;
 }
-function PokemonCard({ pokemon }: PokemonCard) {
+
+function PokemonCard({ pokemon }: PokemonCardProps) {
 	return (
 		<figure>
 			{pokemon.imgSrc ? (
