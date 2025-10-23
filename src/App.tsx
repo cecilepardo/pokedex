@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "./App.css";
+import NavBar from "./components/NavBar";
 import PokemonCard from "./components/PokemonCard";
 
 function App() {
-	const [pokemonName, setPokemonName] = useState(null);
+	const [pokemonName, setPokemonName] = useState("bulbasaur");
 
 	const pokemonList = [
 		{
@@ -33,21 +34,15 @@ function App() {
 	const selectedPokemon = pokemonList.find(
 		(pokemon) => pokemon.name === pokemonName,
 	);
+	if (selectedPokemon == null) {
+		throw new Error("Invalid pokemon name");
+	}
 
 	return (
 		<div>
-			<nav>
-				{pokemonList.map((pokemon) => (
-					<button
-						key={pokemon.name}
-						onClick={() => setPokemonName(pokemon.name)}
-					>
-						{pokemon.name}
-					</button>
-				))}
-			</nav>
+			<NavBar pokemonList={pokemonList} setPokemonName={setPokemonName} />
 
-			{selectedPokemon && <PokemonCard pokemon={selectedPokemon} />}
+			<PokemonCard pokemon={selectedPokemon} />
 		</div>
 	);
 }
