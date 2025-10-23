@@ -2,6 +2,7 @@ interface Pokemon {
 	name: string;
 	imgSrc?: string;
 }
+
 interface NavBarProps {
 	pokemonList: Pokemon[];
 	setPokemonName: (name: string) => void;
@@ -14,7 +15,12 @@ function NavBar({ pokemonList, setPokemonName }: NavBarProps) {
 				<button
 					key={pokemon.name}
 					type="button"
-					onClick={() => setPokemonName(pokemon.name)}
+					onClick={() => {
+						setPokemonName(pokemon.name);
+						if (pokemon.name === "pikachu") {
+							alert("pika pikachu!!!");
+						}
+					}}
 				>
 					{pokemon.name}
 				</button>
@@ -22,4 +28,5 @@ function NavBar({ pokemonList, setPokemonName }: NavBarProps) {
 		</nav>
 	);
 }
+
 export default NavBar;

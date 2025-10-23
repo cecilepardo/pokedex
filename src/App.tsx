@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import "./App.css";
 import NavBar from "./components/NavBar";
 import PokemonCard from "./components/PokemonCard";
 
 function App() {
 	const [pokemonName, setPokemonName] = useState("bulbasaur");
+	useEffect(() => {
+		alert("hello pokemon trainer :)");
+	}, []);
 
 	const pokemonList = [
 		{
